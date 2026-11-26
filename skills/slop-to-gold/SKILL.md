@@ -7,7 +7,10 @@ description: >-
   (correction-to-check, enforceable-architecture, runtime-verification-harness,
   codebase-gardening, and formal-spec-verification) without duplicating their rules.
   Use when starting a new project from scratch, bootstrapping an agent-ready repo, or
-  running the full Slop-to-Gold workflow with one prompt.
+  running the full Slop-to-Gold workflow with one prompt. Also use when a non-expert
+  says things like "my AI keeps making the same mistakes", "clean up my AI-written
+  code", "make my project ready for AI agents", or "I saw this workflow online, set
+  it up for me", in any language.
 license: MIT
 metadata:
   author: SieghartSaladdin
@@ -45,6 +48,37 @@ their procedures here.
 In every phase and after the workflow ends, whenever the user corrects the agent or the
 same review comment appears twice, run `correction-to-check` before continuing. This loop,
 more than any phase below, is what removes slop over time.
+
+---
+
+## Step 0: Pick Guided or Expert Mode
+
+**Guided mode is the default.** Switch to expert mode only when the user already uses
+terms like lint rules, CI, baselines, or invariants, or asks for the full workflow.
+
+In guided mode:
+1. **Speak the user's language.** Reply in the language the user writes in. Translate
+   the plain-language phrases below; never show the jargon in the right column unless
+   the user asks.
+2. **Ask nothing up front.** Detect the project type, stack, and mode from the files.
+   Ask only when an action would change their CI or delete code.
+3. **Start with one small win:** run Phase 1 of the matching path, then show at most
+   three findings as "the patterns your AI is most likely to copy", each with one
+   sentence on why it matters and one file location.
+4. **One phase per turn.** Finish a phase, explain in one or two sentences what changed
+   and what it protects against, then recommend exactly one next step and wait.
+5. **Teach the loop once:** after the first phase, tell the user that whenever they
+   correct the AI, they can say "make this a check" (in their own words) and the
+   correction will be turned into an automatic guard.
+
+| Say this to the user | Instead of |
+| :--- | :--- |
+| "automatic check that stops the AI from repeating this" | lint rule, deterministic guard |
+| "a snapshot of today's problems, so only new ones fail" | baseline, ratchet |
+| "proof it works: screenshots and a pass/fail result" | runtime verification artifacts |
+| "a map of your app's features in your own words" | feature map |
+| "a diagram of the steps a user goes through" | statechart |
+| "this step passed / did not pass" | exit gate |
 
 ---
 
@@ -93,7 +127,9 @@ copying them:
 
 ## Handoff Summary
 
-After completing any phase (or pausing between phases), report to the user:
+In guided mode, give this as three short plain-language sentences in the user's language:
+what changed, whether it passed, and the one next step. In expert mode, after completing
+any phase (or pausing between phases), report:
 1. Current mode (`greenfield` or `brownfield`) and phase completed
 2. Deterministic gate result (pass/fail evidence, or "not run" with the reason)
 3. Corrections promoted to checks during this phase

@@ -23,9 +23,20 @@ Start with **`slop-to-gold`** as a single entry point for new projects (or full 
 | **[`runtime-verification-harness`](./skills/runtime-verification-harness/SKILL.md)** | Build a token-efficient runtime verification harness with a user-facing **Feature Map**, reusable testable CLI drivers (e.g., Chrome DevTools Protocol), and reviewable proof artifacts (screenshots, videos, logs). | `assets/feature-map.template.json`, `scripts/validate_feature_map.py`, `references/verification-artifacts.md` |
 | **[`formal-spec-verification`](./skills/formal-spec-verification/SKILL.md)** | Optional layer: apply user-facing **statecharts**, **TLA+** model checking, **Lean** proofs, and **UI property-based testing** (e.g., Bombadil) to verify invariants and confirm agents understood user intent. | `references/formal-methods-playbook.md` |
 
-### Quick Start: New Project (1 Prompt)
+### Quick Start: Never Heard of Any of This?
 
-After installing the suite, just invoke the entry-point skill:
+Install the suite, open your project, and say it in your own words, in any language:
+
+> *"Use slop-to-gold on my project."*
+> *"My AI keeps making the same mistakes, fix that."*
+
+`slop-to-gold` starts in **guided mode**: it asks nothing up front, inspects your project,
+shows the three patterns your AI is most likely to copy, explains each in plain language,
+and recommends one next step at a time. It replies in the language you write in.
+
+### Quick Start: Experienced Users
+
+Name the workflow directly to get expert mode with full phase gates:
 
 > *"Use the `slop-to-gold` skill to bootstrap this new [Next.js / FastAPI / Electron] project from Day 0 guardrails through our first verified feature."*
 
