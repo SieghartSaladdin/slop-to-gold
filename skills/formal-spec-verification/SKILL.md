@@ -5,13 +5,14 @@ description: >-
   testing to prove system invariants and confirm AI agents understood product intent
   before shipping. Covers Mermaid statecharts for human review, TLA+ model checking for
   distributed/multi-device flows, Lean proofs for critical algorithms, and property-based
-  UI testing (e.g., Bombadil). Use when designing complex state machines, debugging
-  subtle race conditions, proving algorithm invariants, or allocating verification tokens
-  to catch bugs tests miss.
+  UI testing (e.g., Bombadil). Use when the user asks for a statechart, invariants, model
+  checking, or proofs, or when designing a new multi-step, concurrent, or multi-device
+  flow whose bugs ordinary tests keep missing. Not for routine debugging or simple CRUD
+  screens.
 license: MIT
 metadata:
   author: SieghartSaladdin
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Formal Specification & State Verification
@@ -28,8 +29,9 @@ invariants and verify that the agent actually understood user intent.
 Read [references/formal-methods-playbook.md](./references/formal-methods-playbook.md) to
 match the problem to the lightest tool that catches the bug class:
 
-- **User-facing Statechart (Mermaid)**: Always start here for multi-step UI or workflow
-  changes. Gives humans a fast, scannable review artifact alongside screenshots/videos.
+- **User-facing Statechart (Mermaid)**: The lightest option and a review aid, not a gate.
+  Draw states from the user's point of view so a reviewer can check the agent understood
+  the intent, alongside screenshots/videos. Skip it for single-screen or CRUD changes.
 - **TLA+ Model Checking**: Use for concurrent, asynchronous, or multi-device flows (e.g.,
   cross-device notifications, sync engines, auth token refresh, distributed queues).
 - **Lean Proofs**: Use for pure, tricky algorithms where edge cases cause subtle defects

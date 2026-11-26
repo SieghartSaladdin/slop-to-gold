@@ -9,7 +9,7 @@ description: >-
 license: MIT
 metadata:
   author: SieghartSaladdin
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Enforceable Architecture
@@ -25,9 +25,11 @@ by default and entire classes of defects disappear from human code review.
 2. **Encode context in directory structure.** Name top-level boundaries explicitly by
    runtime or trust zone (e.g., `electron-main/` vs `electron-renderer/`, `server/` vs
    `client/`, `domain/` vs `infra/`) and forbid cross-boundary imports statically.
-3. **Replace justification comments with lint rules.** Comments go stale, cannot fail CI,
-   and let agents rationalize hacks. Prefer self-explanatory structure plus lint rules
-   whose error messages explain *why* and point directly to the sanctioned fix.
+3. **Replace comments with lint rules.** Comments go stale, cannot fail CI, are rarely
+   read, and give agents a place to rationalize hacks. Treat comments in product code as
+   the exception: keep only the rare *why* that the code cannot show, and move every
+   "don't do X here" note into a lint rule whose error message explains *why* and points
+   directly to the sanctioned fix.
 
 ## Workflow
 
@@ -56,5 +58,5 @@ Every rule you introduce must include:
 
 ### 4. Verify Enforcement Negatively and Positively
 
-1. **Negative check (must fail):** Introduce a temporary violation (or unit test for a custom lint rule) and run the linter to confirm the error triggers with your root-cause message.
+1. **Negative check (must fail):** Reintroduce a real past occurrence of the mistake (from a revert, review comment, or the code you just refactored), or write a unit test for a custom lint rule using that occurrence, and run the linter to confirm the error triggers with your root-cause message. A made-up violation proves less than the one agents actually wrote.
 2. **Positive check (must pass):** Remove the temporary violation and run the full lint, typecheck, and test commands to verify green CI.

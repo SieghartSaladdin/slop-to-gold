@@ -10,7 +10,7 @@ description: >-
 license: MIT
 metadata:
   author: SieghartSaladdin
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Runtime Verification Harness
@@ -38,7 +38,7 @@ Each feature entry must define:
 Validate the Feature Map deterministically:
 
 ```bash
-python scripts/validate_feature_map.py --file <path-to-feature-map.json>
+python <this-skill-dir>/scripts/validate_feature_map.py --file <path-to-feature-map.json>
 ```
 
 ### 2. Encapsulate Driving Logic in Reusable Custom CLIs
@@ -59,5 +59,5 @@ produce:
 
 ### 4. Verify the Harness End-to-End
 
-1. Run `python scripts/validate_feature_map.py --file <path-to-feature-map.json>` and confirm `"status": "ok"`.
+1. Run `python <this-skill-dir>/scripts/validate_feature_map.py --file <path-to-feature-map.json>` and confirm `"status": "ok"`.
 2. Execute the project's verification CLI against a running build and inspect the generated artifacts to verify they capture real runtime state.

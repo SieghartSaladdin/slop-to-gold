@@ -8,8 +8,8 @@
     {
       "name": "slop-to-gold",
       "source": "./",
-      "version": "1.1.0",
-      "description": "AI coding agent skills for high-trust, deterministic software engineering: slop-to-gold orchestrator plus codebase gardening, enforceable architecture, runtime verification, and formal verification."
+      "version": "1.2.0",
+      "description": "AI coding agent skills for high-trust, deterministic software engineering: slop-to-gold orchestrator plus correction-to-check, codebase gardening, enforceable architecture, runtime verification, and formal verification."
     }
   ]
 }
