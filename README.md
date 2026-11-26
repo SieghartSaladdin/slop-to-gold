@@ -10,12 +10,21 @@ Built on the [Agent Skills open standard (`agentskills.io`)](https://agentskills
 
 ## Included Skills
 
-| Skill | Purpose | Bundled Assets / Scripts |
+Start with **`slop-to-gold`** as a single entry point for new projects (or full repo upgrades), or install/use any of the four specialist skills individually:
+
+| Skill | Role | Bundled Assets / Scripts |
 | :--- | :--- | :--- |
+| **[`slop-to-gold`](./skills/slop-to-gold/SKILL.md)** | **Entry-point orchestrator** for starting new projects (*greenfield*) or upgrading existing repos. Bridges phase-by-phase to the four specialist skills below with explicit exit gates—zero duplication. | Lightweight router (delegates on demand) |
 | **[`codebase-gardening`](./skills/codebase-gardening/SKILL.md)** | Audit a codebase via the **Inverse Trust Pyramid** to find agent "weeds" (imperative timer hacks, nuance-heavy APIs, escape-hatch comments, bloated prose rules) and promote recurring corrections into deterministic checks. | `scripts/audit_weeds.py`, `references/trust-pyramid.md` |
 | **[`enforceable-architecture`](./skills/enforceable-architecture/SKILL.md)** | Eliminate entire classes of AI agent bugs structurally using explicit runtime directory boundaries, dependency-graph bans, nuance-heavy API bans, and root-cause lint error messages instead of stale comments. | `references/boundary-and-lint-patterns.md` |
 | **[`runtime-verification-harness`](./skills/runtime-verification-harness/SKILL.md)** | Build a token-efficient runtime verification harness with a user-facing **Feature Map**, reusable testable CLI drivers (e.g., Chrome DevTools Protocol), and reviewable proof artifacts (screenshots, videos, logs). | `assets/feature-map.template.json`, `scripts/validate_feature_map.py`, `references/verification-artifacts.md` |
 | **[`formal-spec-verification`](./skills/formal-spec-verification/SKILL.md)** | Apply user-facing **statecharts**, **TLA+** model checking, **Lean** proofs, and **UI property-based testing** (e.g., Bombadil) to verify invariants and confirm agents understood user intent. | `references/formal-methods-playbook.md` |
+
+### Quick Start: New Project (1 Prompt)
+
+After installing the suite, just invoke the entry-point skill:
+
+> *"Use the `slop-to-gold` skill to bootstrap this new [Next.js / FastAPI / Electron] project from Day 0 guardrails through our first verified feature."*
 
 ---
 
@@ -98,6 +107,7 @@ slop-to-gold/
 ├── scripts/
 │   └── validate_skills.py
 └── skills/
+    ├── slop-to-gold/                  # Entry-point orchestrator (greenfield & brownfield)
     ├── codebase-gardening/
     ├── enforceable-architecture/
     ├── runtime-verification-harness/
