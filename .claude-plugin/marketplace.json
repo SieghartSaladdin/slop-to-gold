@@ -1,0 +1,15 @@
+{
+  "name": "slop-to-gold-marketplace",
+  "description": "Marketplace manifest for the Slop to Gold AI agent skills suite.",
+  "owner": {
+    "name": "SieghartSaladdin"
+  },
+  "plugins": [
+    {
+      "name": "slop-to-gold",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "AI coding agent skills for high-trust, deterministic software engineering: codebase gardening, enforceable architecture, runtime verification harnesses, and formal verification."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "app_name": "example-app",
+  "version": "1.0.0",
+  "features": [
+    {
+      "id": "sidebar-chat-switcher",
+      "user_name": "Left sidebar conversation switcher",
+      "aliases": ["left sidebar", "chat list", "thread switcher"],
+      "entry_point": "/app",
+      "selectors_or_anchors": [
+        "[data-testid='sidebar-chat-list']",
+        "role=navigation[name='Conversations']"
+      ],
+      "key_invariants": [
+        "Selecting a conversation updates the active thread panel within 150ms",
+        "Zero uncaught console errors or rejected promises occur during switch",
+        "Scroll position in the message list resets or restores per thread without flicker"
+      ],
+      "verify_command": "npm run verify:feature -- sidebar-chat-switcher",
+      "artifacts": ["screenshot", "cdp-console-log"]
+    }
+  ]
+}

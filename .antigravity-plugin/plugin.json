@@ -1,0 +1,24 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "slop-to-gold",
+  "displayName": "Slop to Gold",
+  "version": "1.0.0",
+  "description": "AI coding agent skills for turning high-volume AI code into reliable engineering: codebase gardening, enforceable architecture & lint rules, runtime verification harnesses with feature maps, and formal specification verification (statecharts, TLA+, Lean, UI property-based testing).",
+  "keywords": [
+    "agent-skills",
+    "codebase-gardening",
+    "lint-rules",
+    "architecture",
+    "verification",
+    "formal-verification",
+    "tla-plus",
+    "lean",
+    "software-engineering"
+  ],
+  "suggestedPrompts": [
+    "Audit this codebase for agent weeds and turn recurring mistakes into deterministic checks",
+    "Design enforceable directory boundaries and lint rules to eliminate this class of bugs",
+    "Create a Feature Map and runtime verification harness for this app",
+    "Model this critical user flow with a statechart and formal invariants before implementation"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "slop-to-gold",
+  "displayName": "Slop to Gold",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "https://github.com/SieghartSaladdin/slop-to-gold",
+  "description": "AI coding agent skills for high-trust, deterministic software engineering: codebase gardening, enforceable architecture, runtime verification harnesses, and formal verification.",
+  "keywords": [
+    "agent-skills",
+    "codebase-gardening",
+    "enforceable-architecture",
+    "runtime-verification",
+    "formal-verification",
+    "tla-plus",
+    "lean",
+    "anti-slop"
+  ],
+  "skills": ["./skills/"]
+}
