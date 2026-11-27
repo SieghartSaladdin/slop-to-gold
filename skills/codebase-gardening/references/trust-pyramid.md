@@ -17,7 +17,7 @@ by hoping models will obey longer prompts.
    +-------------------------------------------------------------+
        +-----------------------------------------------------+
        | 3. Runtime & Formal Verification                    |
-       |    CDP runners, feature maps, TLA+, Lean, fuzzers   |
+       |    Browser/CLI runners, feature maps, TLA+, Lean    |
        +-----------------------------------------------------+
            +---------------------------------------------+
            | 4. Minimal Prose                            |

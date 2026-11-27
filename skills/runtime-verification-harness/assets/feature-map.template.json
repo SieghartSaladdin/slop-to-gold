@@ -18,7 +18,7 @@
         "Scroll position in the message list resets or restores per thread without flicker"
       ],
       "verify_command": "npm run verify:feature -- sidebar-chat-switcher",
-      "artifacts": ["screenshot", "cdp-console-log"]
+      "artifacts": ["screenshot", "console-log", "network-log"]
     }
   ]
 }

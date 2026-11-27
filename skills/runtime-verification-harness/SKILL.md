@@ -2,15 +2,17 @@
 name: runtime-verification-harness
 description: >-
   Build a token-efficient runtime verification harness for AI coding agents: author a
-  user-facing Feature Map for shared vocabulary, wrap repetitive browser/app checks in
-  reusable testable CLI drivers (e.g., over Chrome DevTools Protocol), and collect
+  user-facing Feature Map for shared vocabulary, detect already-installed local browsers
+  and drivers (Brave, Chromium, Chrome, Edge, Vivaldi, Opera, Firefox, LibreWolf, Zen,
+  Safari, or non-browser CLI/HTTP runners) instead of forcing Chrome or Playwright
+  downloads, wrap repetitive checks in reusable testable CLI drivers, and collect
   visual/runtime proof artifacts (screenshots, videos, console/network logs) so code
   review focuses on verification evidence instead of raw diffs. Use when setting up
   agent self-verification, creating a feature map, or shrinking PR review to artifacts.
 license: MIT
 metadata:
   author: SieghartSaladdin
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Runtime Verification Harness
@@ -41,14 +43,31 @@ Validate the Feature Map deterministically:
 python <this-skill-dir>/scripts/validate_feature_map.py --file <path-to-feature-map.json>
 ```
 
-### 2. Encapsulate Driving Logic in Reusable Custom CLIs
+### 2. Detect Available Browsers and Drivers First
 
-Instead of letting agents rewrite ad-hoc Playwright/CDP scripts on every run:
+Never assume Google Chrome is installed or download Playwright's bundled browser by default:
+1. For API, CLI, library, or native non-browser apps, drive the native runtime directly and skip browser automation.
+2. For web/UI apps, run [scripts/detect_browsers.py](./scripts/detect_browsers.py) before choosing a driver:
+
+```bash
+python <this-skill-dir>/scripts/detect_browsers.py --root <repo-root>
+```
+
+3. Reuse the user's detected browser (`recommended` or `--prefer <id>` / `VERIFY_BROWSER_PATH`):
+   - **Chromium-family** (Brave, Chromium, Chrome, Edge, Vivaldi, Opera, Thorium, Arc): all support CDP (`--remote-debugging-port`) and `executablePath` in `playwright-core`, `puppeteer-core`, or direct CDP scripts with zero browser download.
+   - **Gecko-family** (Firefox, LibreWolf, Zen, Waterfox, Floorp): drive via WebDriver BiDi (`geckodriver`), Selenium, or Playwright Firefox pointed at the installed binary.
+   - **WebKit-family** (Safari, GNOME Web/Epiphany): drive via `safaridriver` or `WebKitWebDriver`.
+4. Reuse whatever automation package is already in the repo (`detected_drivers`) or a lightweight direct CDP / WebDriver BiDi script. Only suggest installing a browser or Playwright's managed binary if `detect_browsers.py` returns `"none_found"` or the user asks for cross-browser CI coverage.
+
+### 3. Encapsulate Driving Logic in Reusable Custom CLIs
+
+Instead of letting agents rewrite ad-hoc browser scripts or hardcode Chrome/Playwright on every run:
 1. Build a small project CLI (e.g., `scripts/verify-cli.*`) with focused subcommands (`launch`, `navigate <feature-id>`, `assert-invariants`, `capture-artifact`).
-2. Keep the driver deterministic, unit-testable, and structured-JSON-emitting so agents reuse it across runs with minimal token overhead.
-3. Expose human debugging primitives (Chrome DevTools Protocol console errors, failed network calls, performance marks, main-thread long tasks).
+2. Read the browser path from `VERIFY_BROWSER_PATH` or `detect_browsers.py` so the same CLI works on Brave, Chromium, Chrome, Edge, Firefox, Safari, and CI without edits.
+3. Keep the driver deterministic, unit-testable, and structured-JSON-emitting so agents reuse it across runs with minimal token overhead.
+4. Expose human debugging primitives (console errors, uncaught exceptions, failed network calls, performance marks, main-thread long tasks via CDP, WebDriver BiDi, or native app logs).
 
-### 3. Capture Reviewable Verification Artifacts
+### 4. Capture Reviewable Verification Artifacts
 
 Read [references/verification-artifacts.md](./references/verification-artifacts.md) for the
 evidence bundle standard. For any UI or runtime behavior change, require the agent to
@@ -57,7 +76,7 @@ produce:
 - Structured pass/fail JSON from the verification CLI
 - Zero unexpected console errors, uncaught exceptions, or regression warnings
 
-### 4. Verify the Harness End-to-End
+### 5. Verify the Harness End-to-End
 
 1. Run `python <this-skill-dir>/scripts/validate_feature_map.py --file <path-to-feature-map.json>` and confirm `"status": "ok"`.
-2. Execute the project's verification CLI against a running build and inspect the generated artifacts to verify they capture real runtime state.
+2. Execute the project's verification CLI against a running build using the detected browser/runtime and inspect the generated artifacts to verify they capture real runtime state.

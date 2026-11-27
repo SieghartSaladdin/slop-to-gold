@@ -18,7 +18,7 @@ Start with `slop-to-gold` as the single entry point for new projects or existing
 | [`correction-to-check`](./skills/correction-to-check/SKILL.md) | Always-on loop: whenever you correct the agent, turn the mistake class into an API change, lint rule, type, or test, ratchet old instances, and prove the guard fails on the real mistake. | Uses `audit_weeds.py` from `codebase-gardening` |
 | [`codebase-gardening`](./skills/codebase-gardening/SKILL.md) | Audits a repo through the Inverse Trust Pyramid to find agent weeds (raw timers, nuance-heavy APIs, lint suppressions, workaround comments, high comment density, bloated rule files). Respects `.gitignore` and supports `--baseline` ratchets. | `scripts/audit_weeds.py`, `references/trust-pyramid.md` |
 | [`enforceable-architecture`](./skills/enforceable-architecture/SKILL.md) | Blocks recurring bug classes with explicit runtime directory boundaries, dependency-graph bans, API restrictions, and lint error messages that name the sanctioned fix. | `references/boundary-and-lint-patterns.md` |
-| [`runtime-verification-harness`](./skills/runtime-verification-harness/SKILL.md) | Sets up a user-facing Feature Map, a reusable testable CLI driver (for example over Chrome DevTools Protocol), and reviewable proof artifacts (screenshots, recordings, logs). | `assets/feature-map.template.json`, `scripts/validate_feature_map.py`, `references/verification-artifacts.md` |
+| [`runtime-verification-harness`](./skills/runtime-verification-harness/SKILL.md) | Sets up a user-facing Feature Map, detects installed local browsers/drivers (Brave, Chromium, Chrome, Edge, Firefox, Safari, etc.) without forcing Chrome or Playwright, and builds a reusable CLI driver with reviewable proof artifacts. | `assets/feature-map.template.json`, `scripts/detect_browsers.py`, `scripts/validate_feature_map.py`, `references/verification-artifacts.md` |
 | [`formal-spec-verification`](./skills/formal-spec-verification/SKILL.md) | Optional verification layer using user-facing Mermaid statecharts, TLA+ model checking, Lean proofs, and UI property-based testing (such as Bombadil) to check invariants and intent. | `references/formal-methods-playbook.md` |
 
 ## How to start
@@ -103,6 +103,9 @@ python skills/codebase-gardening/scripts/audit_weeds.py --root . --baseline weed
 
 # Validate a project's feature-map.json
 python skills/runtime-verification-harness/scripts/validate_feature_map.py --file skills/runtime-verification-harness/assets/feature-map.template.json
+
+# Detect installed browsers (Brave, Chromium, Chrome, Edge, Firefox, etc.) and existing drivers
+python skills/runtime-verification-harness/scripts/detect_browsers.py --root /path/to/your-repo
 ```
 
 ## Repository structure
