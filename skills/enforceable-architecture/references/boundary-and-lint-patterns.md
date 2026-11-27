@@ -92,5 +92,5 @@ Every custom lint message should contain three parts:
 2. **Why** it hurts the system (`masks state races and causes GC jank`).
 3. **Where** the sanctioned root-cause fix lives (`use src/framework/scheduler or derive state directly`).
 
-Agents read lint output verbatim during their inner loop—clear error messages steer them
+Agents read lint output verbatim during their inner loop. Clear error messages steer them
 to the right fix in one iteration without burning tokens on retries.

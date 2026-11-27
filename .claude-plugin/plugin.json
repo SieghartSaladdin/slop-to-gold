@@ -4,7 +4,7 @@
   "version": "1.2.0",
   "license": "MIT",
   "repository": "https://github.com/SieghartSaladdin/slop-to-gold",
-  "description": "AI coding agent skills for high-trust, deterministic software engineering: includes the slop-to-gold entry-point orchestrator for new projects plus five specialist skills (correction-to-check, codebase gardening, enforceable architecture, runtime verification, and formal verification).",
+  "description": "Agent skills that turn recurring AI coding mistakes into lint rules, architecture boundaries, runtime checks, and formal specs. Includes the slop-to-gold orchestrator plus five specialist skills (correction-to-check, codebase gardening, enforceable architecture, runtime verification, and formal verification).",
   "keywords": [
     "agent-skills",
     "codebase-gardening",

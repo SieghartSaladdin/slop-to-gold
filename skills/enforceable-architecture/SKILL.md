@@ -53,7 +53,7 @@ Every rule you introduce must include:
 ### 3. Enforce Before Refactoring
 
 1. Add the lint rule or dependency-boundary check to the project's CI/lint config.
-2. If legacy violations exist, scope a temporary allowlist file or baseline—never weaken the rule for new files.
+2. If legacy violations exist, scope a temporary allowlist file or baseline; never weaken the rule for new files.
 3. Refactor existing violations and remove the baseline allowlist.
 
 ### 4. Verify Enforcement Negatively and Positively

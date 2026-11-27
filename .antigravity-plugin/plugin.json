@@ -3,7 +3,7 @@
   "name": "slop-to-gold",
   "displayName": "Slop to Gold",
   "version": "1.2.0",
-  "description": "AI coding agent skills for turning high-volume AI code into reliable engineering. Includes the slop-to-gold entry-point orchestrator for starting new projects plus five specialist skills: correction-to-check, codebase gardening, enforceable architecture, runtime verification harnesses, and formal verification.",
+  "description": "Agent skills that turn recurring AI coding mistakes into lint rules, architecture boundaries, runtime checks, and formal specs. Includes the slop-to-gold orchestrator plus five specialist skills: correction-to-check, codebase gardening, enforceable architecture, runtime verification harnesses, and formal verification.",
   "keywords": [
     "agent-skills",
     "codebase-gardening",

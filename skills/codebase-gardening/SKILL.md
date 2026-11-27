@@ -5,8 +5,8 @@ description: >-
   "weeds" (anti-patterns, nuance-heavy APIs, comment-justified hacks, timer patches,
   comment-heavy files, and bloated prose rules) and convert recurring agent mistakes into
   deterministic checks. Use when auditing codebase health for AI coding agents, cleaning
-  tech debt that agents keep copying, tightening AGENTS.md/rules, or moving from low-trust
-  review to high-trust autonomous shipping.
+  tech debt that agents keep copying, tightening AGENTS.md/rules, or reducing
+  repetitive code review feedback.
 license: MIT
 metadata:
   author: SieghartSaladdin

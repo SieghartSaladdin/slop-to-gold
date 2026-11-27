@@ -24,4 +24,4 @@ correctness**, not line-by-line boilerplate diffs.
 
 Once the inner loop (codebase + lint + runtime verification) is clean:
 - Trigger automated release fuzzing where an agent boots each candidate build, walks the Feature Map like a real user, files bug reports or fix PRs, and re-verifies against the same artifacts.
-- Never automate this outer loop before the inner loop is reliable—automating a noisy inner loop only multiplies slop and burns verification tokens.
+- Never automate this outer loop before the inner loop is reliable; automating a noisy inner loop only multiplies slop and burns verification tokens.

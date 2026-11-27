@@ -17,9 +17,9 @@ metadata:
 
 # Formal Specification & State Verification
 
-AI coding agents dramatically lower the cost of writing and maintaining formal specs,
+AI coding agents lower the cost of writing and maintaining formal specs,
 turning historically expensive verification tools into practical everyday guardrails.
-Use formal methods as an **additional verification layer**—never a silver bullet—to prove
+Use formal methods as an additional verification layer, never a silver bullet, to prove
 invariants and verify that the agent actually understood user intent.
 
 ## Workflow

@@ -15,8 +15,8 @@ metadata:
 
 # Runtime Verification Harness
 
-Give AI agents the same runtime feedback loops human engineers rely on—running the live
-app, driving it deterministically, and producing inspectable artifacts—so reviewers check
+Give AI agents the same runtime feedback loops human engineers rely on (running the live
+app, driving it deterministically, and producing inspectable artifacts) so reviewers check
 proof of behavior rather than reading thousands of diff lines.
 
 ## Workflow

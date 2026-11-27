@@ -2,8 +2,8 @@
 name: slop-to-gold
 description: >-
   Single entry-point orchestrator for starting a new AI-assisted project (greenfield)
-  or upgrading an existing repository into a high-trust, deterministic engineering
-  environment. Routes work phase-by-phase to the specialist skills
+  or upgrading an existing repository with automated checks, architecture boundaries,
+  and runtime verification. Routes work phase by phase to the specialist skills
   (correction-to-check, enforceable-architecture, runtime-verification-harness,
   codebase-gardening, and formal-spec-verification) without duplicating their rules.
   Use when starting a new project from scratch, bootstrapping an agent-ready repo, or

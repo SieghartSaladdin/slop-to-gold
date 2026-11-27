@@ -1,6 +1,6 @@
 # Contributing to Slop to Gold
 
-Contributions are welcome—new skills, sharper deterministic scripts, language-specific lint recipes, or verification harness templates.
+Contributions are welcome: new skills, sharper deterministic scripts, language-specific lint recipes, or verification harness templates.
 
 ## Skill Standard
 

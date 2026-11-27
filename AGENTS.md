@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Minimal judgment guidelines for contributors and AI agents working on `slop-to-gold`.
-Everything enforceable lives in `scripts/validate_skills.py`—run it instead of guessing.
+Everything enforceable lives in `scripts/validate_skills.py`. Run it instead of guessing.
 
 ## Deterministic Verification
 
