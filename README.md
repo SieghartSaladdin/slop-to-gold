@@ -64,6 +64,21 @@ Put engineering effort at the top of the stack first, where checks are determini
 
 ## Installation
 
+Skills cost little until they are needed: agents see only each name and description, and load the rest on demand. The Claude Code and Antigravity plugins also add a three-line reminder (about 75 tokens) to every session, so the agent remembers the workflow when you forget to name it.
+
+| Install method | Reminder |
+| :--- | :--- |
+| Claude Code plugin | Automatic (`hooks/hooks.json`) |
+| Antigravity plugin | Automatic (`rules/AGENTS.md`) |
+| `npx skills` or copied folders | The agent offers once to add it to your `AGENTS.md` or `CLAUDE.md` |
+
+### Claude Code (plugin)
+
+```bash
+claude plugin marketplace add SieghartSaladdin/slop-to-gold
+claude plugin install slop-to-gold@slop-to-gold-marketplace
+```
+
 ### Universal (`npx skills`)
 
 Install all skills or pick a single skill:
@@ -76,7 +91,7 @@ npx skills add SieghartSaladdin/slop-to-gold
 npx skills add SieghartSaladdin/slop-to-gold --skill codebase-gardening
 ```
 
-### Claude Code, Cursor, or Codex (project workspace)
+### Copying into a project (Claude Code, Cursor, or Codex)
 
 Copy the skill folders you want into your project's `.agents/skills/` (or `.claude/skills/` / `.codex/skills/`) directory:
 
@@ -88,7 +103,7 @@ cp -r /tmp/slop-to-gold/skills/* .agents/skills/
 
 ### Antigravity
 
-Clone into `~/.gemini/config/plugins/slop-to-gold`, or copy `skills/*` into your workspace's `.agents/skills/` directory.
+Clone into `~/.gemini/config/plugins/slop-to-gold` to get the reminder too, or copy only `skills/*` into your workspace's `.agents/skills/` directory.
 
 ## Validating this repository
 
@@ -132,10 +147,13 @@ slop-to-gold/
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── README.md
+├── hooks/hooks.json                  # Claude Code: loads the reminder each session
+├── rules/AGENTS.md                   # Antigravity: the same reminder
 ├── scripts/
 │   └── validate_skills.py
 ├── tests/
-│   └── test_validate_feature_map.py
+│   ├── test_validate_feature_map.py
+│   └── test_validate_reminder.py
 └── skills/
     ├── slop-to-gold/                  # Entry-point orchestrator (greenfield & brownfield)
     ├── correction-to-check/           # Always-on loop from user corrections to checks

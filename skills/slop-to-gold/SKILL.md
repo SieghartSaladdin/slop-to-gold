@@ -7,15 +7,16 @@ description: >-
   (correction-to-check, enforceable-architecture, runtime-verification-harness,
   codebase-gardening, and formal-spec-verification) without duplicating their rules.
   Use when starting a new project from scratch, bootstrapping an agent-ready repo, or
-  running the full Slop-to-Gold workflow with one prompt. Use when the user asks for a
-  feature and wants proof or screenshots that it works, in any stack. Also use when a non-expert
+  running the full Slop-to-Gold workflow with one prompt. Use when the user asks to
+  build a feature or change how an app behaves, in any stack, even if they do not mention
+  proof or screenshots. Also use when a non-expert
   says things like "my AI keeps making the same mistakes", "clean up my AI-written
   code", "make my project ready for AI agents", or "I saw this workflow online, set
   it up for me", in any language.
 license: MIT
 metadata:
   author: SieghartSaladdin
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Slop to Gold (Orchestrator)
@@ -50,6 +51,13 @@ In every phase and after the workflow ends, whenever the user corrects the agent
 same review comment appears twice, run `correction-to-check` before continuing. This loop,
 more than any phase below, is what removes slop over time. If the message was only a
 correction, stop after the loop and report; do not start a path.
+
+## Always On: The Reminder
+
+Installed as a plugin, this suite puts a short reminder in every session. Installed as
+copied skills, it cannot. After the first finished phase or feature, if no slop-to-gold
+reminder is in your context, offer once to add [assets/reminder.md](./assets/reminder.md)
+to the project's `AGENTS.md` or `CLAUDE.md`, and add it only if the user agrees.
 
 ---
 

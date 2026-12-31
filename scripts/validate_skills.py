@@ -14,6 +14,8 @@ LOCAL_LINK_RE = re.compile(r"\[[^\]]+\]\((\./[^)#]+|(?!(?:https?:|mailto:|#))[a-
 MAX_NAME_LEN = 64
 MAX_DESC_LEN = 1024
 MAX_BODY_LINES = 500
+MAX_REMINDER_WORDS = 80
+PLUGIN_PATH_RE = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([^\"'\s]+)")
 
 
 def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
@@ -134,6 +136,34 @@ def validate_manifests(repo_root: Path) -> list[str]:
     return errors
 
 
+def validate_reminder(repo_root: Path) -> list[str]:
+    """The reminder is loaded in every session, so keep it short and its copies identical."""
+    source = repo_root / "skills" / "slop-to-gold" / "assets" / "reminder.md"
+    rule = repo_root / "rules" / "AGENTS.md"
+    hooks = repo_root / "hooks" / "hooks.json"
+    missing = [str(p.relative_to(repo_root)) for p in (source, rule, hooks) if not p.is_file()]
+    if missing:
+        return [f"Missing reminder file: {name}" for name in missing]
+
+    errors: list[str] = []
+    text = source.read_text(encoding="utf-8")
+    if rule.read_text(encoding="utf-8") != text:
+        errors.append("rules/AGENTS.md differs from skills/slop-to-gold/assets/reminder.md; copy the latter over it")
+    words = len(text.split())
+    if words > MAX_REMINDER_WORDS:
+        errors.append(f"reminder.md has {words} words, limit {MAX_REMINDER_WORDS}; every session pays for it, so move detail into a skill")
+
+    hooks_text = hooks.read_text(encoding="utf-8")
+    try:
+        json.loads(hooks_text)
+    except json.JSONDecodeError as exc:
+        errors.append(f"Invalid JSON in hooks/hooks.json: {exc}")
+    for rel in PLUGIN_PATH_RE.findall(hooks_text.replace('\\"', '"')):
+        if not (repo_root / rel).is_file():
+            errors.append(f"hooks/hooks.json points to a missing file: {rel}")
+    return errors
+
+
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
     skills_root = repo_root / "skills"
@@ -142,7 +172,7 @@ def main() -> int:
         return 1
 
     skill_dirs = sorted(p for p in skills_root.iterdir() if p.is_dir())
-    errors = validate_manifests(repo_root)
+    errors = validate_manifests(repo_root) + validate_reminder(repo_root)
     checked_skills: list[str] = []
 
     for skill_dir in skill_dirs:
