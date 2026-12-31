@@ -14,10 +14,11 @@ All skills follow the [Agent Skills open specification](https://agentskills.io/)
 
 ## Local Verification
 
-Before opening a pull request, run the deterministic validator:
+Before opening a pull request, run the deterministic validator and the helper script tests:
 
 ```bash
 python scripts/validate_skills.py
+python -m unittest discover -s tests
 ```
 
 All checks must pass with zero errors.

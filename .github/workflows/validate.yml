@@ -15,3 +15,5 @@ jobs:
           python-version: "3.12"
       - name: Validate skills against agentskills.io spec
         run: python scripts/validate_skills.py
+      - name: Test helper scripts
+        run: python -m unittest discover -s tests

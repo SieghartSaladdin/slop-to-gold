@@ -9,7 +9,7 @@ description: >-
 license: MIT
 metadata:
   author: SieghartSaladdin
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Enforceable Architecture
@@ -31,6 +31,24 @@ by default and entire classes of defects disappear from human code review.
    "don't do X here" note into a lint rule whose error message explains *why* and points
    directly to the sanctioned fix.
 
+## What Counts as a Guard
+
+"Lint rule" in this suite means a way of working, not a tool. Anything that does these four
+things is a guard, in any language, engine, or file type:
+
+1. **Detect:** recognizes the mistake by machine, without anyone reading the work.
+2. **Block:** runs on its own and stops the work before it reaches the user.
+3. **Redirect:** its message names the right way to do it.
+4. **Prove:** has been seen failing on the real mistake and passing once it is fixed.
+
+Build it with the strongest thing the project already has, in this order: the compiler or
+type system, the linter it already uses, its test runner or build step, then a small script
+that scans the files and exits non-zero. A missing linter is never a reason to skip the guard.
+
+The mistake does not have to be code. The same four steps guard colors outside the design
+tokens, scenes or assets over a size limit, prompts over a token budget, missing
+translations, or files in the wrong folder.
+
 ## Workflow
 
 ### 1. Identify the Bug Class to Eliminate
@@ -42,8 +60,8 @@ comment-justified lint suppressions).
 ### 2. Design the Structural Constraint
 
 Consult [references/boundary-and-lint-patterns.md](./references/boundary-and-lint-patterns.md)
-for ready-to-adapt configurations across ESLint, Biome, dependency-cruiser, Ruff, and
-Go/Rust tooling.
+for worked examples in ESLint, dependency-cruiser, Ruff, and a plain file scan. For any other stack, keep the
+rule and the message, and express them with that stack's own checker.
 
 Every rule you introduce must include:
 - **Exact forbidden surface** (import path, symbol, or comment pattern).
@@ -52,7 +70,7 @@ Every rule you introduce must include:
 
 ### 3. Enforce Before Refactoring
 
-1. Add the lint rule or dependency-boundary check to the project's CI/lint config.
+1. Add the guard where it runs on its own: the project's CI, lint config, build step, or pre-commit hook. Without CI, also call it from the command agents already run to verify work, because a hook fires only on commit, can be skipped, and must be enabled in each clone.
 2. If legacy violations exist, scope a temporary allowlist file or baseline; never weaken the rule for new files.
 3. Refactor existing violations and remove the baseline allowlist.
 

@@ -9,6 +9,7 @@ After any change to `skills/`, plugin manifests, or helper scripts, run:
 
 ```bash
 python scripts/validate_skills.py
+python -m unittest discover -s tests
 ```
 
 ## Judgment Rules (Prose Only Where Static Checks Cannot Decide)

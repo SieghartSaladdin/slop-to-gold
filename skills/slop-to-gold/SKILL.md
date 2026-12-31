@@ -7,14 +7,15 @@ description: >-
   (correction-to-check, enforceable-architecture, runtime-verification-harness,
   codebase-gardening, and formal-spec-verification) without duplicating their rules.
   Use when starting a new project from scratch, bootstrapping an agent-ready repo, or
-  running the full Slop-to-Gold workflow with one prompt. Also use when a non-expert
+  running the full Slop-to-Gold workflow with one prompt. Use when the user asks for a
+  feature and wants proof or screenshots that it works, in any stack. Also use when a non-expert
   says things like "my AI keeps making the same mistakes", "clean up my AI-written
   code", "make my project ready for AI agents", or "I saw this workflow online, set
   it up for me", in any language.
 license: MIT
 metadata:
   author: SieghartSaladdin
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Slop to Gold (Orchestrator)
@@ -47,7 +48,8 @@ their procedures here.
 
 In every phase and after the workflow ends, whenever the user corrects the agent or the
 same review comment appears twice, run `correction-to-check` before continuing. This loop,
-more than any phase below, is what removes slop over time.
+more than any phase below, is what removes slop over time. If the message was only a
+correction, stop after the loop and report; do not start a path.
 
 ---
 
@@ -65,7 +67,7 @@ In guided mode:
 3. **Start with one small win:** run Phase 1 of the matching path, then show at most
    three findings as "the patterns your AI is most likely to copy", each with one
    sentence on why it matters and one file location.
-4. **One phase per turn.** Finish a phase, explain in one or two sentences what changed
+4. **One phase per turn (Paths A and B).** Finish a phase, explain in one or two sentences what changed
    and what it protects against, then recommend exactly one next step and wait.
 5. **Teach the loop once:** after the first phase, tell the user that whenever they
    correct the AI, they can say "make this a check" (in their own words) and the
@@ -84,7 +86,8 @@ In guided mode:
 
 ## Step 1: Detect Project Mode
 
-Inspect the workspace root first:
+If the user asked for a feature or a change to one, follow **Path C**, whether or not the
+project has been set up. Otherwise inspect the workspace root:
 - **Greenfield (New / Empty Project):** No existing application source code yet → follow **Path A**.
 - **Brownfield (Existing Repository):** Active codebase already exists → follow **Path B**.
 
@@ -125,7 +128,36 @@ copying them:
 
 ---
 
+## Path C: Building a Feature (Every Request)
+
+For users who direct the product and review what they can see. They judge the look and feel;
+this path covers what a screenshot hides. It is the same for every stack and kind of app.
+Run all steps in one turn, in guided mode too.
+
+1. **Scenarios first** → Activate `runtime-verification-harness`
+   - Add or update the feature in `feature-map.json`, with scenarios derived from what it touches.
+   - **Exit Gate:** `validate_feature_map.py --feature <id>` returns `"status": "ok"` before any feature code is written.
+2. **Build** the feature, then run every guard the project already has (compiler, linter, tests).
+   - **Exit Gate:** All pass with no new suppressions. If the project has none, confirm it at least compiles or parses, and list the missing guards under "not checked" in the report.
+3. **Prove** each scenario against the running app with the verification CLI (build it now if the project has none), and send in a second agent when that skill calls for it.
+   - **Exit Gate:** `validate_feature_map.py --feature <id> --evidence <results.json>` returns `"status": "ok"`.
+4. **Report** in the user's language, in this order:
+   - What was built, in one sentence.
+   - One line per scenario: what was tried, passed or did not pass, and its screenshot or measured number.
+   - What was not checked, and why.
+   - What to look at for taste: the one or two screens that need the user's eye.
+5. **After the review:** visual changes go back to step 2. A repeated correction goes to `correction-to-check`.
+
+If the same check still fails after three different fixes, stop fixing it, finish the other
+scenarios, and send the report with that scenario marked as not passed, what was tried, and
+the likely cause. Never drop the scenario, loosen its budget, or hold back the report to
+make it look finished.
+
+---
+
 ## Handoff Summary
+
+Path C uses its own report above. For Paths A and B:
 
 In guided mode, give this as three short plain-language sentences in the user's language:
 what changed, whether it passed, and the one next step. In expert mode, after completing

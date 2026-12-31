@@ -94,3 +94,27 @@ Every custom lint message should contain three parts:
 
 Agents read lint output verbatim during their inner loop. Clear error messages steer them
 to the right fix in one iteration without burning tokens on retries.
+
+## 5. When No Linter Fits: Scan the Files
+
+This one limits prompt length. Swap the file pattern and the test to guard asset sizes, raw
+colors, scene names, or missing translations in any project.
+
+```python
+# scripts/check_prompts.py
+import sys
+from pathlib import Path
+
+LIMIT = 800
+files = sorted(Path("prompts").rglob("*.txt"))
+if not files:
+    sys.exit("No prompt files found in prompts/. Fix the path in this check.")
+
+bad = [(f, n) for f in files if (n := len(f.read_text(encoding="utf-8").split())) > LIMIT]
+for f, n in bad:
+    print(f"{f}: {n} words, limit {LIMIT}. Long prompts bury the key rules. Merge overlapping rules; do not raise the limit or split the file.")
+sys.exit(1 if bad else 0)
+```
+
+Fail when nothing matches the pattern, as above. Otherwise a renamed folder turns the guard
+off without anyone noticing.

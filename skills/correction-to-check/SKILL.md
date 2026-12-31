@@ -10,7 +10,7 @@ description: >-
 license: MIT
 metadata:
   author: SieghartSaladdin
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Correction to Check
@@ -28,7 +28,7 @@ with raw timers" rather than "line 42 uses setTimeout". Then decide whether it i
 yet:
 
 - **Seen twice or more** (this correction, earlier reviews, reverts, existing code): treat it
-  as a class and continue.
+  as a class, fix the instance, and continue.
 - **Seen once:** fix the instance, note it in the handoff, and stop. Do not turn a single
   correction into a repo-wide rule; agents over-rotate on one-off feedback.
 
@@ -42,8 +42,9 @@ immediately loud:
 1. **Remove it by design:** delete the old way, give the task one sanctioned API, hide the
    internal so the wrong import fails.
 2. **Reject it statically:** type constraint, compiler flag, dependency-boundary rule, or a
-   lint rule whose error message names the sanctioned alternative. For boundary and lint
-   recipes, use the `enforceable-architecture` skill.
+   lint rule whose error message names the sanctioned alternative. If the stack has no
+   linter for it, a small script that scans the files and fails does the same job. See
+   "What Counts as a Guard" in the `enforceable-architecture` skill.
 3. **Catch it at runtime:** a test that exercises the behavior, not the implementation.
 4. **Prose, last:** only when the decision needs judgment. Add one short line with an
    example of the failure, never a paragraph.
@@ -58,14 +59,16 @@ python <codebase-gardening-skill-dir>/scripts/audit_weeds.py --root . --output w
 python <codebase-gardening-skill-dir>/scripts/audit_weeds.py --root . --baseline weeds-baseline.json --fail-on-increase
 ```
 
-or use the linter's own baseline/allowlist file. Lower the baseline as old instances are
+or use the linter's own baseline/allowlist file. `audit_weeds.py` only covers its own
+patterns in code files; for any other guard, save today's number per file and fail when a
+number grows or a new file breaks the rule. Lower the baseline as old instances are
 cleaned up.
 
 ### 4. Prove the Guard Catches the Real Mistake
 
 1. Reintroduce the exact mistake the user corrected (or revert to the commit that had it)
    and confirm the check fails with your root-cause message.
-2. Remove it and confirm lint, typecheck, and tests pass.
+2. Remove it and confirm the guard and every other check the project has pass.
 
 A guard that has never failed on the real mistake is not proven.
 

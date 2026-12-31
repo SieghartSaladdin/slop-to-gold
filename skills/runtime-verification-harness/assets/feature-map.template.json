@@ -17,6 +17,30 @@
         "Zero uncaught console errors or rejected promises occur during switch",
         "Scroll position in the message list resets or restores per thread without flicker"
       ],
+      "scenarios": [
+        {
+          "id": "switch-conversation",
+          "kind": "happy",
+          "expect": "The chosen conversation opens with its own messages"
+        },
+        {
+          "id": "no-conversations-yet",
+          "kind": "edge",
+          "expect": "An empty state explains how to start the first conversation"
+        },
+        {
+          "id": "history-request-fails",
+          "kind": "failure",
+          "expect": "The list stays usable and the panel offers a retry",
+          "expected_errors": ["GET /api/conversations/:id 503"]
+        },
+        {
+          "id": "five-hundred-conversations",
+          "kind": "load",
+          "expect": "Switching stays responsive with 500 conversations in the list",
+          "budget": { "metric": "switch_latency_p95_ms", "max": 150 }
+        }
+      ],
       "verify_command": "npm run verify:feature -- sidebar-chat-switcher",
       "artifacts": ["screenshot", "console-log", "network-log"]
     }

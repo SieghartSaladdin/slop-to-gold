@@ -14,11 +14,11 @@ Start with `slop-to-gold` as the single entry point for new projects or existing
 
 | Skill | Purpose | Bundled files |
 | :--- | :--- | :--- |
-| [`slop-to-gold`](./skills/slop-to-gold/SKILL.md) | Entry-point orchestrator for new and existing repos. Routes work phase by phase to the specialist skills with explicit exit gates. | Router only (loads specialist skills on demand) |
+| [`slop-to-gold`](./skills/slop-to-gold/SKILL.md) | Entry-point orchestrator for new repos, existing repos, and everyday feature requests. Routes work phase by phase to the specialist skills with explicit exit gates. | Router only (loads specialist skills on demand) |
 | [`correction-to-check`](./skills/correction-to-check/SKILL.md) | Always-on loop: whenever you correct the agent, turn the mistake class into an API change, lint rule, type, or test, ratchet old instances, and prove the guard fails on the real mistake. | Uses `audit_weeds.py` from `codebase-gardening` |
 | [`codebase-gardening`](./skills/codebase-gardening/SKILL.md) | Audits a repo through the Inverse Trust Pyramid to find agent weeds (raw timers, nuance-heavy APIs, lint suppressions, workaround comments, high comment density, bloated rule files). Respects `.gitignore` and supports `--baseline` ratchets. | `scripts/audit_weeds.py`, `references/trust-pyramid.md` |
-| [`enforceable-architecture`](./skills/enforceable-architecture/SKILL.md) | Blocks recurring bug classes with explicit runtime directory boundaries, dependency-graph bans, API restrictions, and lint error messages that name the sanctioned fix. | `references/boundary-and-lint-patterns.md` |
-| [`runtime-verification-harness`](./skills/runtime-verification-harness/SKILL.md) | Sets up a user-facing Feature Map, detects installed local browsers/drivers (Brave, Chromium, Chrome, Edge, Firefox, Safari, etc.) without forcing Chrome or Playwright, and builds a reusable CLI driver with reviewable proof artifacts. | `assets/feature-map.template.json`, `scripts/detect_browsers.py`, `scripts/validate_feature_map.py`, `references/verification-artifacts.md` |
+| [`enforceable-architecture`](./skills/enforceable-architecture/SKILL.md) | Blocks recurring bug classes with explicit runtime directory boundaries, dependency-graph bans, API restrictions, and error messages that name the sanctioned fix. Defines a guard by how it works, so it applies to any stack. | `references/boundary-and-lint-patterns.md` |
+| [`runtime-verification-harness`](./skills/runtime-verification-harness/SKILL.md) | Sets up a user-facing Feature Map, detects installed local browsers/drivers (Brave, Chromium, Chrome, Edge, Firefox, Safari, etc.) without forcing Chrome or Playwright, and builds a reusable CLI driver. Requires normal, edge, and failure scenarios, with proof for each. | `assets/feature-map.template.json`, `scripts/detect_browsers.py`, `scripts/validate_feature_map.py`, `references/deriving-scenarios.md`, `references/verification-artifacts.md` |
 | [`formal-spec-verification`](./skills/formal-spec-verification/SKILL.md) | Optional verification layer using user-facing Mermaid statecharts, TLA+ model checking, Lean proofs, and UI property-based testing (such as Bombadil) to check invariants and intent. | `references/formal-methods-playbook.md` |
 
 ## How to start
@@ -36,6 +36,14 @@ My AI keeps making the same mistakes, fix that.
 ```
 
 By default, `slop-to-gold` runs in guided mode. It inspects your repository without asking setup questions first, lists up to three patterns your AI is most likely to copy, explains each one in plain language, recommends one next step at a time, and replies in the language you wrote in.
+
+### Every time you want a feature
+
+```text
+Use slop-to-gold: add image upload to the chat, then show me proof.
+```
+
+The agent writes down the normal, edge, and failure cases before coding, runs each one in the real app, and reports one line per case with its screenshot or measured number, including anything that did not pass. You review the look and feel. It works the same way for a website, a game, a chat agent, or a CLI.
 
 ### Running the full workflow directly
 
@@ -104,6 +112,9 @@ python skills/codebase-gardening/scripts/audit_weeds.py --root . --baseline weed
 # Validate a project's feature-map.json
 python skills/runtime-verification-harness/scripts/validate_feature_map.py --file skills/runtime-verification-harness/assets/feature-map.template.json
 
+# Check that every scenario of one feature was run, passed, and has proof
+python skills/runtime-verification-harness/scripts/validate_feature_map.py --file feature-map.json --feature <id> --evidence results.json
+
 # Detect installed browsers (Brave, Chromium, Chrome, Edge, Firefox, etc.) and existing drivers
 python skills/runtime-verification-harness/scripts/detect_browsers.py --root /path/to/your-repo
 ```
@@ -123,6 +134,8 @@ slop-to-gold/
 ├── README.md
 ├── scripts/
 │   └── validate_skills.py
+├── tests/
+│   └── test_validate_feature_map.py
 └── skills/
     ├── slop-to-gold/                  # Entry-point orchestrator (greenfield & brownfield)
     ├── correction-to-check/           # Always-on loop from user corrections to checks

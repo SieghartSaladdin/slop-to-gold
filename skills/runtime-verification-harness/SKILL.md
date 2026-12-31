@@ -12,7 +12,7 @@ description: >-
 license: MIT
 metadata:
   author: SieghartSaladdin
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Runtime Verification Harness
@@ -35,13 +35,22 @@ Each feature entry must define:
 - `entry_point`: route, command, or UI surface to reach it
 - `selectors_or_anchors`: stable `data-testid` / ARIA roles / CLI subcommands
 - `key_invariants`: observable assertions that must hold after interaction
+- `scenarios`: the situations to prove, each with an `id`, a `kind` (`happy`, `edge`, `failure`, or `load`), and what the user should `expect` to see
 - `verify_command`: deterministic command that exercises the feature
+
+Derive the scenarios from what the feature touches, using
+[references/deriving-scenarios.md](./references/deriving-scenarios.md). It works for any
+stack or kind of app. List errors a `failure` scenario causes on purpose in
+`expected_errors`, so the rest of the log can still be required to be clean.
 
 Validate the Feature Map deterministically:
 
 ```bash
-python <this-skill-dir>/scripts/validate_feature_map.py --file <path-to-feature-map.json>
+python <this-skill-dir>/scripts/validate_feature_map.py --file <path-to-feature-map.json> --feature <id-being-built>
 ```
+
+`--feature` rejects a feature that lacks a `happy`, `edge`, or `failure` scenario. Without
+it, older features that have no scenarios are only listed in `features_without_scenarios`.
 
 ### 2. Detect Available Browsers and Drivers First
 
@@ -72,11 +81,26 @@ Instead of letting agents rewrite ad-hoc browser scripts or hardcode Chrome/Play
 Read [references/verification-artifacts.md](./references/verification-artifacts.md) for the
 evidence bundle standard. For any UI or runtime behavior change, require the agent to
 produce:
-- Before/after screenshots or a short interaction recording
-- Structured pass/fail JSON from the verification CLI
-- Zero unexpected console errors, uncaught exceptions, or regression warnings
+- One artifact per scenario: a screenshot or recording where there is a screen, a log or output file where there is not
+- A `results.json` written by the verification CLI, never by hand
+- Zero console errors, uncaught exceptions, or regression warnings beyond `expected_errors` and those already present in a run from before the change
 
-### 5. Verify the Harness End-to-End
+Then check that no scenario was skipped, failed, over budget, or left without proof:
+
+```bash
+python <this-skill-dir>/scripts/validate_feature_map.py --file <path-to-feature-map.json> --feature <id> --evidence <path-to-results.json>
+```
+
+### 5. Have a Second Agent Try to Break It
+
+Do this when the feature handles money, accounts, private data, saved data, several users at
+once, or a paid or streaming external service. Skip it otherwise and say so in the report.
+
+1. Start a fresh agent with the feature map entry and the running app, not the builder's reasoning. Without subagents, do a separate pass yourself and call it a self-check.
+2. Ask it to break the feature with the questions in `deriving-scenarios.md` and return the steps to reproduce each break.
+3. Add each real break to `scenarios` before fixing it, so it is proven from now on.
+
+### 6. Verify the Harness End-to-End
 
 1. Run `python <this-skill-dir>/scripts/validate_feature_map.py --file <path-to-feature-map.json>` and confirm `"status": "ok"`.
 2. Execute the project's verification CLI against a running build using the detected browser/runtime and inspect the generated artifacts to verify they capture real runtime state.
